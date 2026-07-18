@@ -407,7 +407,10 @@ function applyEnabledState() {
     const settings = getSettings();
     const panel = document.getElementById('ltm-settings');
     const widget = document.getElementById('ltm-widget');
-    if (panel) panel.style.display = settings.enabled ? '' : 'none';
+    // The settings panel itself must never be hidden based on `enabled` -
+    // it contains the checkbox that turns the extension back on, so hiding
+    // it here would make it impossible to re-enable from the UI.
+    if (panel) panel.style.display = '';
     if (widget) widget.style.display = (settings.enabled && settings.showFloatingWidget) ? '' : 'none';
 }
 
